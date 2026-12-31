@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import symbol0 from './assets/python.svg'
 import symbol1 from './assets/fastapi-icon.svg'
 import symbol2 from './assets/flask.svg'
@@ -178,8 +179,43 @@ const stack = [
   },
 ]
 export default function Home() {
+  const [active, setActive] = useState<Project>()
+  const track = useRef<HTMLDivElement>(null)
+  const [place, setPlace] = useState<'start' | 'middle' | 'end'>('start')
+  const locate = () => {
+    const el = track.current
+    if (!el) return
+    const { scrollLeft, scrollWidth, clientWidth } = el
+    setPlace(scrollLeft < 4 ? 'start' : scrollLeft > scrollWidth - clientWidth - 4 ? 'end' : 'middle')
+  }
+  const turn = (step: -1 | 1) => {
+    const list = track.current
+    if (!list) return
+    const [first, second] = [...list.children] as HTMLElement[]
+    if (!first || !second) return
+    const width = second.offsetLeft - first.offsetLeft
+    list.scrollBy({
+      left: step * width * Math.max(1, Math.floor(list.clientWidth / width)),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  }
+  useLayoutEffect(() => {
+    const parent = track.current?.parentElement
+    if (!parent) return
+    const [prev, next] = parent.querySelectorAll<HTMLElement>(':scope > button')
+    if (place === 'start' && document.activeElement === prev) next?.focus()
+    if (place === 'end' && document.activeElement === next) prev?.focus()
+  }, [place])
+  const clear = (project: Project) => setActive((now) => (now === project ? undefined : now))
+  const used =
+    active &&
+    new Set<string>([
+      ...active.stack.map((name) => name.replace(/^(?:NVIDIA|Google) /, '')),
+      ...active.infrastructure.filter(({ status }) => !status).map(({ name }) => name.replace(/^Google /, '')),
+    ])
+
   return (
-    <main className="notebook">
+    <main className={active ? 'notebook inspecting' : 'notebook'}>
       <div className="paper hero a">
         <img className="face" src={portrait} alt="" />
         <Process className="flow" />
@@ -213,7 +249,7 @@ export default function Home() {
             <h2>{category}</h2>
             <div>
               {tools.map(([name, src]) => (
-                <span key={name}>
+                <span key={name} className={used ? (used.has(name) ? 'lit' : 'muted') : ''}>
                   <img data-tool={name} alt="" src={src} />
                   {name}
                 </span>
@@ -223,19 +259,48 @@ export default function Home() {
         ))}
       </section>
       <h2 className="heading">Projects</h2>
-      <div className="cards">
-        {projects.map(({ name, href, image, slug }) => (
-          <Link to={href} key={slug} viewTransition>
-            <div className="pic">
-              <img src={image} alt="" />
-              {slug === 'eatlog' && <img className="mobi" src={eatlogHome} alt="" />}
-            </div>
-            <div className="nm">
-              <img src={marks[slug]} alt="" data-mark={slug} />
-              {name}
-              <small aria-hidden="true">↗</small>
-            </div>
-          </Link>
+      <div className="carousel">
+        <div className="cards" id="projects" ref={track} onScroll={locate}>
+          {projects.map((project) => (
+            <Link
+              to={project.href}
+              key={project.slug}
+              viewTransition
+              className={active === project ? 'selected' : ''}
+              onPointerMove={(e) => {
+                if (e.pointerType === 'mouse') setActive(project)
+              }}
+              onPointerLeave={() => clear(project)}
+              onFocus={(e) => {
+                if (e.target.matches(':focus-visible')) setActive(project)
+              }}
+              onBlur={() => clear(project)}
+            >
+              <div className="pic">
+                <img src={project.image} alt="" />
+                {project.slug === 'eatlog' && <img className="mobi" src={eatlogHome} alt="" />}
+              </div>
+              <div className="nm">
+                <img src={marks[project.slug]} alt="" data-mark={project.slug} />
+                {project.name}
+                <small aria-hidden="true">↗</small>
+              </div>
+            </Link>
+          ))}
+        </div>
+        {([-1, 1] as const).map((step) => (
+          <button
+            key={step}
+            type="button"
+            aria-label={step < 0 ? '이전 프로젝트' : '다음 프로젝트'}
+            aria-controls="projects"
+            className={place === (step < 0 ? 'start' : 'end') ? 'gone' : undefined}
+            onClick={() => turn(step)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={step < 0 ? 'M15.5 5l-7 7 7 7' : 'M8.5 5l7 7-7 7'} />
+            </svg>
+          </button>
         ))}
       </div>
     </main>
