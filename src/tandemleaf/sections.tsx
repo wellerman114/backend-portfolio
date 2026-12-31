@@ -128,15 +128,21 @@ const results = [
 
 function Troubleshooting() {
   const [index, select] = useState(0)
-  const { title, result, problem, solution, screens } = cases[index]
+  const { tab, title, result, problem, solution, screens } = cases[index]
   return <>
     <CaseTabs label="해결한 문제 선택" cases={cases} index={index} select={select} />
     <div className="case" aria-live="polite">
       <h3>{title} <small>{result}</small></h3>
-      <dl className="case-text">
-        <dt>문제</dt><dd>{problem}</dd>
-        <dt>해결</dt><dd><Lines items={solution} /></dd>
-      </dl>
+      <table className="fixes">
+        <thead><tr><th scope="col">구분</th><th scope="col">겪은 문제</th><th scope="col">바꾼 방법</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">{tab}</th>
+            <td>{problem}</td>
+            <td>{solution.length === 1 ? solution[0] : <Lines items={solution} />}</td>
+          </tr>
+        </tbody>
+      </table>
       {results[index]}
       {screens?.map(([src, caption]) => <div className="screen" key={src}><Figure src={src} caption={caption} /></div>)}
     </div>

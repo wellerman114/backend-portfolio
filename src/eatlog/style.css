@@ -5,8 +5,8 @@
 .role dt { padding: 9px 16px; color: var(--accent); font-weight: 600; background: color-mix(in srgb, var(--accent) 9%, transparent) }
 .role dd { margin: 0; padding: 9px 16px; color: var(--paper) }
 .fixes { width: 100%; margin-bottom: 18px; border-collapse: collapse; text-align: left; line-height: 1.6 }
-.fixes :is(th,td) { padding: 9px 12px 9px 0; border-bottom: var(--line); font-weight: 400 }
-.fixes tbody th { color: var(--paper); font-weight: 600; white-space: nowrap }
+.fixes :is(th,td) { padding: 9px 12px 9px 0; border-bottom: var(--line); font-weight: 400; vertical-align: top }
+.fixes tbody th { color: var(--paper); font-weight: 600; white-space: nowrap; padding-right: 18px }
 .fixes thead th { font-size: 14px }
 .fixes thead th:nth-child(2) { color: #ffa292 }
 .fixes thead th:nth-child(3) { color: #9ed2fc }
@@ -24,6 +24,9 @@
 @media (max-width: 700px) {
   .role > div { grid-template-columns: 112px 1fr }
   .role :is(dt,dd) { padding: 8px 10px; font-size: 15px }
+  .fixes :is(th,td) { padding: 8px 8px 8px 0 }
+  .fixes tbody :is(th,td) { font-size: 13.5px }
+  .fixes tbody th { white-space: normal; width: 68px; padding-right: 10px }
   .switcher { column-gap: 14px }
   /* The status and action columns are on the right. */
   .strip strong::after { content: ' ⤢' / '' }
