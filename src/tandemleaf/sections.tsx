@@ -84,7 +84,7 @@ const cases: { tab: string, result: string, title: string, problem: string, solu
   },
   {
     tab: '실행 범위', result: '보류 요청 변경 0건', title: '부탁하지 않은 일이 계획에 섞이는 문제',
-    problem: '처음 분류에서 잘못 붙은 작업까지 계획이 그대로 따름',
+    problem: '초기 분류에서 잘못 붙은 작업까지 계획에 그대로 포함',
     solution: ['여러 일을 부탁하면 원문과 작업 범위를 다시 대조', '부탁하지 않은 일은 빼고 나머지는 계속 실행', '멈추라는 말에는 실행 보류'],
     screens: [
       [screenZero, '빠진 점수를 0점으로 넣어 평균 계산 · 실제 실행 기록을 앱 화면으로 재현'],
