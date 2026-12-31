@@ -862,6 +862,33 @@
 .study .project-intro h1 {
   font-weight: bold;
 }
+@media (min-width: 961px) and (min-height: 780px) {
+  .notebook:not(.doc) {
+    min-height: calc(100dvh - var(--bar) - 1px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(12px, 1.6dvh, 22px) 0 clamp(14px, 1.8dvh, 24px);
+  }
+  .notebook:not(.doc) .hero {
+    container-type: inline-size;
+    width: min(100%, calc(33dvh * 1160 / 376));
+    height: auto;
+    aspect-ratio: 1160 / 376;
+    margin-inline: auto;
+  }
+  .notebook:not(.doc) .tech {
+    margin-top: clamp(14px, 2dvh, 24px);
+    padding: clamp(14px, 1.8dvh, 22px) 0;
+  }
+  .notebook:not(.doc) .heading {
+    margin: clamp(14px, 2dvh, 24px) 0 clamp(10px, 1.4dvh, 16px);
+    font-size: 28px;
+  }
+  .notebook:not(.doc) .pic {
+    max-height: 22.5dvh;
+  }
+}
 @media (max-width: 960px) {
   .bar nav {
     gap: 23px;
