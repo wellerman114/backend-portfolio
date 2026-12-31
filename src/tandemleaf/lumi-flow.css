@@ -1,0 +1,65 @@
+.agent-flow .lumi-flow {
+  --mint: #a4ffdb;
+  --blue: #a7cfff;
+  width: 100%; display: flex; flex-direction: column; align-items: center;
+  text-align: center; font-size: 16px; line-height: 1.5; color: var(--paper); text-wrap: balance;
+}
+.agent-flow .lumi-flow {
+strong { font-weight: 600; color: var(--mint) }
+small { font-size: 15px; color: #bfcec9 }
+.top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #2b3e38; font-size: 15px; color: var(--mint) }
+.top strong { font-size: 18px }
+.tool { display: flex; align-items: center; justify-content: center; gap: 9px }
+.tool img { width: 26px; height: 26px; object-fit: contain; flex: none }
+.tool .art { width: 48px; flex: none }
+.box { width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 11px 12px; border: 1px solid #32473f; border-radius: 14px; background: #091311 }
+.box > strong { font-size: 17px }
+.row { flex-flow: row wrap; gap: 4px 12px }
+.row .tool img { width: 34px; height: 34px }
+.row > span[aria-hidden] { color: var(--mint) }
+.start, .plain, .row > .tool + strong, .routes > :first-child > strong { color: var(--paper) }
+.box > .start { font-size: 19px }
+.model { border-color: #385c77; background: #0b151d }
+.model > strong, .pair:not(.routes) > .model strong { color: var(--blue) }
+.line { display: block; width: 100%; height: 30px; flex: none }
+.line path { fill: none; stroke: #82b9a8; stroke-width: 1.6; vector-effect: non-scaling-stroke }
+.pair { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.kinds, .sources { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px }
+.kinds > span { padding: 8px 2px; border-radius: 9px; background: #101e1a }
+.kinds strong, .sources strong { display: block }
+.kinds .hold strong { color: #ffb38a }
+.sources > span { --edge: #325349; min-width: 0; padding: 14px 3px; border: 1px solid var(--edge); border-radius: 9px; background: #101e1a; font-size: 18px; color: #adedd2 }
+.sources strong { font-size: 23px; color: var(--paper) }
+.sources :is(img, .art) { display: block; height: 60px; margin: 0 auto 6px }
+.sources img { width: 60px; object-fit: contain }
+.sources .art { width: 85px; mix-blend-mode: screen }
+.sources .web { --edge: #496999; background: #101b2f; color: #a9d2ff }
+.sources .paper { --edge: #715484; background: #221b2c; color: #e7caff }
+.next-step { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: 8px; color: #b8d3ca }
+.next-step strong { border-left: 1px solid #496356; padding-left: 12px }
+.pydantic { width: 146px; height: auto }
+.done { border-color: #4c6a2c; background: #131f10 }
+.done strong { font-size: 18px; color: var(--accent) }
+@container (max-width: 660px) {
+  & { font-size: 14px }
+  small, .top { font-size: 13px }
+  .box { padding: 10px 5px }
+  .box > strong, .top strong { font-size: 16px }
+  .box > .start { font-size: 17px }
+  .row > small { width: 100% }
+  .tool { gap: 6px }
+  .pair { gap: 8px }
+  .routes { grid-template-columns: 1fr }
+  .kinds, .sources { gap: 5px }
+  .sources > span { padding: 10px 0; font-size: 14px }
+  .sources strong { font-size: 15px }
+  .sources :is(img, .art) { height: 44px }
+  .sources img { width: 44px }
+  .sources .art { width: 62px }
+  .next-step { gap: 2px 8px }
+  .next-step strong { padding-left: 8px }
+  .save { flex-direction: column; gap: 2px }
+  .pydantic { width: 134px }
+  .row:has(.pydantic) { flex-direction: column }
+}
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="370" viewBox="0 0 1040 370" role="img" font-family="'Malgun Gothic', Arial, sans-serif">
+<title>GEM 공통 예측 엔진 및 대시보드 구조</title>
+<defs><marker id="gem-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#c7adff"/></marker></defs>
+<rect x="24" y="52" width="236" height="92" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="142" y="81.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">저장 모델 자산</text>
+<text x="142" y="104.5" text-anchor="middle" fill="#c7adff" font-size="12.5">artifacts/shared_models</text>
+<text x="142" y="125.5" text-anchor="middle" fill="#c7adff" font-size="12.5">pipeline.joblib · 체크섬 검증</text>
+<rect x="24" y="212" width="236" height="92" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="142" y="241.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">공유 예측 입력</text>
+<text x="142" y="264.5" text-anchor="middle" fill="#c7adff" font-size="12.5">2026Q3 origin_features</text>
+<text x="142" y="285.5" text-anchor="middle" fill="#c7adff" font-size="12.5">K-means 군집 · 관세청 실적</text>
+<path d="M260 98 C302 98 302 162 342 162" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M260 258 C302 258 302 194 342 194" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<rect x="346" y="108" width="250" height="140" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="471" y="140.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">공통 예측 엔진</text>
+<text x="471" y="161.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">engine.py</text>
+<text x="471" y="184.5" text-anchor="middle" fill="#c7adff" font-size="12.5">재학습 없이 추론 전용 실행</text>
+<text x="471" y="205.5" text-anchor="middle" fill="#c7adff" font-size="12.5">20개국 × 8품목 × 4분기 = 640행</text>
+<text x="471" y="226.5" text-anchor="middle" fill="#c7adff" font-size="12.5">2027Q1–Q4 · 분기·연간 산출</text>
+<path d="M596 178 C646 178 646 58 696 58" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M596 178 C646 178 646 138 696 138" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M596 178 C646 178 646 218 696 218" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M596 178 C646 178 646 298 696 298" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<rect x="684" y="14" width="332" height="332" rx="4" fill="none" stroke="#9c82d6" stroke-dasharray="4 3" stroke-width="1.1"/>
+<rect x="700" y="3" width="166" height="22" fill="#101412"/>
+<text x="708" y="18" fill="#c7adff" font-size="13" font-weight="700">Streamlit 대시보드</text>
+<rect x="700" y="32" width="300" height="56" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="850" y="54" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">국가별 분석</text>
+<text x="850" y="77" text-anchor="middle" fill="#c7adff" font-size="12.5">과거 실적 · 2027 전망 · 유사 국가 군집</text>
+<rect x="700" y="110" width="300" height="56" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="850" y="132" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">품목별 수요</text>
+<text x="850" y="155" text-anchor="middle" fill="#c7adff" font-size="12.5">8개 HS6 품목별 분기 수요 비교</text>
+<rect x="700" y="188" width="300" height="56" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="850" y="210" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">생산 시나리오</text>
+<text x="850" y="233" text-anchor="middle" fill="#c7adff" font-size="12.5">사용자 가정 기반 필요 생산량 · 초과량</text>
+<rect x="700" y="266" width="300" height="56" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="850" y="288" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">모델 비교</text>
+<text x="850" y="311" text-anchor="middle" fill="#c7adff" font-size="12.5">summary.json 38개 모델 WAPE · R²</text>
+</svg>

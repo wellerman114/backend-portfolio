@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="420" viewBox="0 0 1040 420" role="img" font-family="'Malgun Gothic', Arial, sans-serif">
+<title>GEM 다출처 데이터 수집 · 전처리 · v002 공유 데이터셋</title>
+<defs><marker id="gem-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#c7adff"/></marker></defs>
+<rect x="24" y="34" width="224" height="86" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="136" y="60.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">관세청 오픈 API</text>
+<text x="136" y="83.5" text-anchor="middle" fill="#c7adff" font-size="12.5">한국 국가 · HS6 월별 수출액</text>
+<text x="136" y="104.5" text-anchor="middle" fill="#c7adff" font-size="12.5">2013-01 ~ 2026-09</text>
+<rect x="24" y="162" width="224" height="86" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="136" y="188.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">UN Comtrade</text>
+<text x="136" y="211.5" text-anchor="middle" fill="#c7adff" font-size="12.5">상대국 수입시장 · 한국산 점유율</text>
+<text x="136" y="232.5" text-anchor="middle" fill="#c7adff" font-size="12.5">결측 보완 · 공통 HS6 결합</text>
+<rect x="24" y="290" width="224" height="86" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="136" y="316.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">World Bank</text>
+<text x="136" y="339.5" text-anchor="middle" fill="#c7adff" font-size="12.5">GDP · 환율 · 거시지표</text>
+<text x="136" y="360.5" text-anchor="middle" fill="#c7adff" font-size="12.5">K-means 국가 군집 입력</text>
+<path d="M248 77 C286 77 286 184 322 184" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M248 205 H322" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M248 333 C286 333 286 226 322 226" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<rect x="326" y="76" width="320" height="258" rx="4" fill="none" stroke="#9c82d6" stroke-dasharray="4 3" stroke-width="1.1"/>
+<rect x="342" y="64" width="168" height="22" fill="#101412"/>
+<text x="350" y="79" fill="#c7adff" font-size="13" font-weight="700">통합 전처리 · 품질 감사</text>
+<rect x="348" y="102" width="276" height="68" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="486" y="130" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">결측 · 실제 0 · 미조회 분리</text>
+<text x="486" y="153" text-anchor="middle" fill="#c7adff" font-size="12.5">0으로 임의 대체 금지 · 중복 점검</text>
+<path d="M486 170 V192" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<rect x="348" y="196" width="276" height="116" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="486" y="227" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">국가 · HS6 · 분기 스키마 통일</text>
+<text x="486" y="250" text-anchor="middle" fill="#c7adff" font-size="12.5">20개국 × 8개 품목 × 분기 집계</text>
+<text x="486" y="271" text-anchor="middle" fill="#c7adff" font-size="12.5">시차(Lag) · 이동통계 · 거시지표 병합</text>
+<text x="486" y="292" text-anchor="middle" fill="#c7adff" font-size="12.5">origin별 전처리 재적합 (누수 차단)</text>
+<path d="M646 205 C684 205 684 114 720 114" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<path d="M646 205 C684 205 684 282 720 282" fill="none" stroke="#c7adff" stroke-width="1.4" marker-end="url(#gem-arr)"/>
+<rect x="724" y="46" width="292" height="136" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="870" y="76.5" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">지도학습 공유셋 (v002)</text>
+<text x="870" y="99.5" text-anchor="middle" fill="#c7adff" font-size="12.5">Train 28,800행 (2013Q1–2021Q4)</text>
+<text x="870" y="120.5" text-anchor="middle" fill="#c7adff" font-size="12.5">Validation 12,800행 (2022Q1–2025Q4)</text>
+<text x="870" y="141.5" text-anchor="middle" fill="#c7adff" font-size="12.5">Test 480행 (정답 확보 447 · 결측 33)</text>
+<text x="870" y="162.5" text-anchor="middle" fill="#c7adff" font-size="12.5">Forecast 입력 640행 (2027Q1–Q4)</text>
+<rect x="724" y="218" width="292" height="128" rx="3" fill="#1e1829" stroke="#9c82d6" stroke-width="1.2"/>
+<text x="870" y="255" text-anchor="middle" fill="#fff9ea" font-size="15" font-weight="700">비지도학습 · 국가 군집셋</text>
+<text x="870" y="278" text-anchor="middle" fill="#c7adff" font-size="12.5">World Bank 거시특성 표준화</text>
+<text x="870" y="299" text-anchor="middle" fill="#c7adff" font-size="12.5">K-means 국가 군집 분류</text>
+<text x="870" y="320" text-anchor="middle" fill="#c7adff" font-size="12.5">유사 국가 비교 화면 연결</text>
+</svg>

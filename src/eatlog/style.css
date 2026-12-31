@@ -1,0 +1,32 @@
+.study {
+.role { margin: 0 0 24px; border-radius: 10px; overflow: hidden; line-height: 1.6 }
+.role > div { display: grid; grid-template-columns: 150px 1fr; background: #0d1210 }
+.role > div:nth-child(even) { background: #121815 }
+.role dt { padding: 9px 16px; color: var(--accent); font-weight: 600; background: color-mix(in srgb, var(--accent) 9%, transparent) }
+.role dd { margin: 0; padding: 9px 16px; color: var(--paper) }
+.fixes { width: 100%; margin-bottom: 18px; border-collapse: collapse; text-align: left; line-height: 1.6 }
+.fixes :is(th,td) { padding: 9px 12px 9px 0; border-bottom: var(--line); font-weight: 400 }
+.fixes tbody th { color: var(--paper); font-weight: 600; white-space: nowrap }
+.fixes thead th { font-size: 14px }
+.fixes thead th:nth-child(2) { color: #ffa292 }
+.fixes thead th:nth-child(3) { color: #9ed2fc }
+.fixes td:last-child { color: var(--paper) }
+.case * + h3 { margin-top: 30px }
+.fixes ~ .screen .chart span { left: auto; right: 8px }
+.strip { margin-top: 18px }
+.strip strong { color: var(--accent); font-size: 15px }
+.strip .figure { margin: 6px 0 0 }
+.strip .chart span { display: none }
+.flow-icon { display: flex; align-items: center; justify-content: center; gap: 6px }
+@container (max-width: 660px) {
+  .flow-icon img:not(:only-child) { width: 21px; height: 21px }
+}
+@media (max-width: 700px) {
+  .role > div { grid-template-columns: 112px 1fr }
+  .role :is(dt,dd) { padding: 8px 10px; font-size: 15px }
+  .switcher { column-gap: 14px }
+  /* The status and action columns are on the right. */
+  .strip strong::after { content: ' ⤢' / '' }
+  .strip .chart img { height: 64px; object-fit: cover; object-position: right }
+}
+}

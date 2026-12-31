@@ -1,0 +1,17 @@
+.figure {
+  margin: 22px 0;
+  .chart { width: 100%; padding: 22px; position: relative; background: #101412; border-radius: 12px; display: block; cursor: zoom-in }
+  .chart img { width: 100%; max-height: 460px; display: block; object-fit: contain }
+  .chart span { position: absolute; right: 8px; top: 8px; font: 20px Arial; color: var(--accent, var(--mint)); background: #000b; border-radius: 6px; padding: 3px 6px }
+  figcaption { color: #b4bdb5; font-size: 14px; line-height: 1.65; margin-top: 10px }
+  dialog { border: var(--line); padding: 0; border-radius: 12px; background: #101412; width: 96vw; max-width: 96vw }
+  dialog::backdrop { background: #000c }
+  dialog > button { display: block; margin-left: auto; font-size: 32px; line-height: 48px; width: 48px }
+  dialog div { overflow: auto; max-height: 80dvh; padding: 0 16px 16px }
+  /* Wider than a phone on purpose: the point of opening it is to pan around. */
+  dialog img { display: block; width: max(100%, 960px); max-width: none }
+}
+.screen .chart { padding: 0; overflow: hidden; border: var(--line) }
+.screen .chart img { max-height: none }
+/* The request bubble sits top right in chat captures; keep the icon off it. */
+.case .screen .chart span { right: auto; left: 8px }

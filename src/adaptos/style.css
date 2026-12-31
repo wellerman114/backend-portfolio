@@ -1,0 +1,30 @@
+.study {
+.first strong { display: block; color: var(--accent) }
+:is(.devices,.evidence) { display: grid; align-items: start; gap: 18px; margin-top: 16px }
+/* Column widths follow the 390 × 844 and 1440 × 900 captures. */
+.devices { grid-template-columns: 27fr 73fr }
+.evidence { grid-template-columns: 1.6fr 1fr }
+.evidence.single { grid-template-columns: 1fr }
+.opinion:has(.single) { display: grid; grid-template-columns: 1.6fr 1fr; align-items: start; gap: 18px }
+:is(.devices,.evidence) strong { color: var(--accent); font-size: 15px }
+:is(.devices,.evidence) .figure { margin: 6px 0 0 }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin: 0; padding: 0; list-style: none }
+.steps li { position: relative; padding: 12px 8px; border: var(--line); border-radius: 10px; text-align: center; font-size: 15px; line-height: 1.6 }
+.steps strong { display: block; color: var(--paper); font-size: 17px }
+.steps li + li::before { content: '→' / ''; position: absolute; right: calc(100% + 5px); top: 50%; translate: 0 -50%; color: var(--accent) }
+.steps ~ h3 { margin-top: 34px }
+.opinion .role { margin-top: 16px }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 14px }
+.results > div { padding: 14px 16px; border: var(--line); border-radius: 10px; font-size: 14px; line-height: 1.6 }
+.results dt { color: var(--paper); font-size: 15px }
+.results dd { margin: 0 }
+.results b { display: inline; margin: 0; color: var(--accent); font: 32px/1.4 Georgia; letter-spacing: 0 }
+@media (max-width: 700px) {
+  .devices, .evidence, .opinion:has(.single) { grid-template-columns: 1fr }
+  .opinion:has(.single) { gap: 0 }
+  .devices > :first-child { width: min(100%, 270px); margin-inline: auto }
+  .steps { grid-template-columns: 1fr 1fr; gap: 10px 26px }
+  .steps li:nth-child(3)::before { content: none }
+  .results { grid-template-columns: 1fr }
+}
+}

@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant C as 고객 앱
+ participant S as 매장 CRM
+ participant A as FastAPI
+ participant D as PostgreSQL
+ C->>A: 예약 신청
+ A->>D: 매장 잠금 · 좌석 겹침 검사
+ alt 겹침
+ D-->>A: 거부
+ A-->>C: 다른 시간 선택
+ else 가능
+ D-->>A: 예약 저장
+ S->>A: 입장 확인
+ A->>D: 방문 생성
+ S->>A: 가상 POS 주문 · 결제
+ A->>D: 방문에 연결해 저장
+ end

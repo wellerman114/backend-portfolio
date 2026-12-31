@@ -1,0 +1,29 @@
+.study {
+.gem-status {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 32px;
+}
+.gem-status > div {
+  padding: 18px 20px;
+  border: 1px solid #374239;
+  border-radius: 12px;
+  background: #0d1110;
+}
+.gem-status > .open {
+  border-color: color-mix(in srgb, var(--accent) 42%, #374239);
+  background: #121018;
+}
+.gem-status h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--accent);
+}
+.gem-status > .open h3 {
+  color: #ffa292;
+}
+@media (max-width: 760px) {
+  .gem-status { grid-template-columns: 1fr }
+}
+}

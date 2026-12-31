@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="980" viewBox="0 0 1220 980" role="img" font-family="'Malgun Gothic', Arial, sans-serif">
+<title>EatLog 전체 유스케이스</title>
+<g stroke="#e0b085" stroke-width="1.6" fill="none">
+<circle cx="610" cy="16" r="11"/>
+<line x1="610" y1="27" x2="610" y2="58"/>
+<line x1="594" y1="38" x2="626" y2="38"/>
+<line x1="610" y1="58" x2="597" y2="80"/>
+<line x1="610" y1="58" x2="623" y2="80"/>
+</g>
+<text x="610" y="100" text-anchor="middle" fill="#fff3e4" font-size="14" font-weight="700">서비스 이용자</text>
+<rect x="150" y="114" width="920" height="824" rx="6" fill="none" stroke="#c98d52" stroke-width="1.2"/>
+<rect x="166" y="102" width="194" height="24" fill="#101412"/>
+<text x="174" y="119" fill="#e0b085" font-size="14" font-weight="700">통합 식당 CRM 서비스</text>
+<line x1="610" y1="84" x2="310" y2="146" stroke="#e0b085" stroke-width="1.1"/>
+<rect x="188" y="146" width="244" height="44" rx="22" fill="#2b2015" stroke="#c98d52" stroke-width="1.2"/>
+<text x="310" y="166" text-anchor="middle" fill="#fff3e4" font-size="14" font-weight="700">회원가입 · 로그인</text>
+<text x="310" y="182" text-anchor="middle" fill="#e0b085" font-size="11">첫 이용 유형: 고객 / 매장</text>
+<line x1="610" y1="84" x2="610" y2="146" stroke="#e0b085" stroke-width="1.1"/>
+<rect x="488" y="146" width="244" height="44" rx="22" fill="#2b2015" stroke="#c98d52" stroke-width="1.2"/>
+<text x="610" y="166" text-anchor="middle" fill="#fff3e4" font-size="14" font-weight="700">이용 모드 전환</text>
+<text x="610" y="182" text-anchor="middle" fill="#e0b085" font-size="11">한 계정으로 양쪽 기능 이용</text>
+<line x1="610" y1="84" x2="910" y2="146" stroke="#e0b085" stroke-width="1.1"/>
+<rect x="788" y="146" width="244" height="44" rx="22" fill="#2b2015" stroke="#c98d52" stroke-width="1.2"/>
+<text x="910" y="166" text-anchor="middle" fill="#fff3e4" font-size="14" font-weight="700">계정 · 알림 설정</text>
+<text x="910" y="182" text-anchor="middle" fill="#e0b085" font-size="11">내 정보 및 알림 확인</text>
+<line x1="610" y1="214" x2="610" y2="916" stroke="#c98d52" stroke-opacity="0.4" stroke-dasharray="4 4" stroke-width="1"/>
+<text x="382" y="232" text-anchor="middle" fill="#e0b085" font-size="15" font-weight="700">고객 기능 (C01 ~ C13)</text>
+<text x="838" y="232" text-anchor="middle" fill="#e0b085" font-size="15" font-weight="700">매장 운영 · CRM 기능 (M01 ~ M17)</text>
+<g stroke="#e0b085" stroke-width="1.6" fill="none">
+<circle cx="68" cy="503" r="11"/>
+<line x1="68" y1="514" x2="68" y2="545"/>
+<line x1="52" y1="525" x2="84" y2="525"/>
+<line x1="68" y1="545" x2="55" y2="567"/>
+<line x1="68" y1="545" x2="81" y2="567"/>
+</g>
+<text x="68" y="587" text-anchor="middle" fill="#fff3e4" font-size="14" font-weight="700">고객</text>
+<text x="68" y="604" text-anchor="middle" fill="#e0b085" font-size="11.5">온라인 · 현장</text>
+<g stroke="#e0b085" stroke-width="1.6" fill="none">
+<circle cx="1152" cy="503" r="11"/>
+<line x1="1152" y1="514" x2="1152" y2="545"/>
+<line x1="1136" y1="525" x2="1168" y2="525"/>
+<line x1="1152" y1="545" x2="1139" y2="567"/>
+<line x1="1152" y1="545" x2="1165" y2="567"/>
+</g>
+<text x="1152" y="587" text-anchor="middle" fill="#fff3e4" font-size="14" font-weight="700">매장 운영자·직원</text>
+<text x="1152" y="604" text-anchor="middle" fill="#e0b085" font-size="11.5">소속 · 역할</text>
+<line x1="88" y1="529" x2="214" y2="272" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="254" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="277" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C01</text>
+<text x="278" y="277" fill="#fff3e4" font-size="13.5">주변 음식점 탐색</text>
+<line x1="88" y1="529" x2="214" y2="320" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="302" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="325" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C02</text>
+<text x="278" y="325" fill="#fff3e4" font-size="13.5">음식점 · 메뉴 검색</text>
+<line x1="88" y1="529" x2="214" y2="368" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="350" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="373" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C03</text>
+<text x="278" y="373" fill="#fff3e4" font-size="13.5">맞춤 음식점 · 음식 추천 확인</text>
+<line x1="88" y1="529" x2="214" y2="416" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="398" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="421" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C04</text>
+<text x="278" y="421" fill="#fff3e4" font-size="13.5">음식점 상세 확인</text>
+<line x1="88" y1="529" x2="214" y2="464" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="446" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="469" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C05</text>
+<text x="278" y="469" fill="#fff3e4" font-size="13.5">배치도에서 자리 선택 · 예약</text>
+<line x1="88" y1="529" x2="214" y2="512" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="494" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="517" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C06</text>
+<text x="278" y="517" fill="#fff3e4" font-size="13.5">예약 내역 관리</text>
+<line x1="88" y1="529" x2="214" y2="560" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="542" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="565" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C07</text>
+<text x="278" y="565" fill="#fff3e4" font-size="13.5">웨이팅 이용</text>
+<line x1="88" y1="529" x2="214" y2="608" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="590" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="613" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C08</text>
+<text x="278" y="613" fill="#fff3e4" font-size="13.5">방문 · 이용 음식 이력 확인</text>
+<line x1="88" y1="529" x2="214" y2="656" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="638" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="661" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C09</text>
+<text x="278" y="661" fill="#fff3e4" font-size="13.5">이벤트 · 쿠폰 확인 및 이용</text>
+<line x1="88" y1="529" x2="214" y2="704" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="686" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="709" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C10</text>
+<text x="278" y="709" fill="#fff3e4" font-size="13.5">매장 멤버십 가입 · 연결</text>
+<line x1="88" y1="529" x2="214" y2="752" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="734" width="340" height="36" rx="18" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="234" y="757" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C11</text>
+<text x="278" y="757" fill="#fff3e4" font-size="13.5">관심사 · 홍보 수신 설정</text>
+<line x1="88" y1="529" x2="214" y2="800" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="782" width="340" height="36" rx="18" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="234" y="805" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C12</text>
+<text x="278" y="805" fill="#fff3e4" font-size="13.5">불편 사항 접수 · 결과 확인</text>
+<line x1="88" y1="529" x2="214" y2="848" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="214" y="830" width="340" height="36" rx="18" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="234" y="853" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">C13</text>
+<text x="278" y="853" fill="#fff3e4" font-size="13.5">고객 AI 어시스턴트 이용</text>
+<line x1="1132" y1="529" x2="1006" y2="264" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="248.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="268.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M01</text>
+<text x="732" y="268.5" fill="#fff3e4" font-size="13">매장 정보 · 메뉴 등록 및 수정</text>
+<line x1="1132" y1="529" x2="1006" y2="303" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="287.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="307.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M02</text>
+<text x="732" y="307.5" fill="#fff3e4" font-size="13">테이블 · 좌석 배치도 구성</text>
+<line x1="1132" y1="529" x2="1006" y2="342" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="326.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="346.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M03</text>
+<text x="732" y="346.5" fill="#fff3e4" font-size="13">예약 · 웨이팅 운영 기준 설정</text>
+<line x1="1132" y1="529" x2="1006" y2="381" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="365.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="686" y="385.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M04</text>
+<text x="732" y="385.5" fill="#fff3e4" font-size="13">예약 · 좌석 · 방문 상태 관리</text>
+<line x1="1132" y1="529" x2="1006" y2="420" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="404.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="424.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M05</text>
+<text x="732" y="424.5" fill="#fff3e4" font-size="13">웨이팅 운영</text>
+<line x1="1132" y1="529" x2="1006" y2="459" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="443.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="463.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M06</text>
+<text x="732" y="463.5" fill="#fff3e4" font-size="13">방문 · 주문 · 결제 내역 기록</text>
+<line x1="1132" y1="529" x2="1006" y2="498" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="482.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="502.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M07</text>
+<text x="732" y="502.5" fill="#fff3e4" font-size="13">매장 멤버십 운영</text>
+<line x1="1132" y1="529" x2="1006" y2="537" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="521.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="541.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M08</text>
+<text x="732" y="541.5" fill="#fff3e4" font-size="13">익명 방문 건 관리</text>
+<line x1="1132" y1="529" x2="1006" y2="576" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="560.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="580.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M09</text>
+<text x="732" y="580.5" fill="#fff3e4" font-size="13">고객 이력 · 요청 사항 관리</text>
+<line x1="1132" y1="529" x2="1006" y2="615" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="599.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="619.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M10</text>
+<text x="732" y="619.5" fill="#fff3e4" font-size="13">이벤트 · 맞춤 홍보 · 쿠폰 운영</text>
+<line x1="1132" y1="529" x2="1006" y2="654" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="638.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="686" y="658.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M11</text>
+<text x="732" y="658.5" fill="#fff3e4" font-size="13">불편 처리 · 결과 관리</text>
+<line x1="1132" y1="529" x2="1006" y2="693" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="677.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="697.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M12</text>
+<text x="732" y="697.5" fill="#fff3e4" font-size="13">다음 고객관리 행동 확인</text>
+<line x1="1132" y1="529" x2="1006" y2="732" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="716.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#c98d52" stroke-width="1.1"/>
+<text x="686" y="736.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M13</text>
+<text x="732" y="736.5" fill="#fff3e4" font-size="13">운영 · 고객관리 결과 분석</text>
+<line x1="1132" y1="529" x2="1006" y2="771" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="755.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="686" y="775.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M14</text>
+<text x="732" y="775.5" fill="#fff3e4" font-size="13">노쇼 현황 분석</text>
+<line x1="1132" y1="529" x2="1006" y2="810" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="794.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="686" y="814.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M15</text>
+<text x="732" y="814.5" fill="#fff3e4" font-size="13">분석 결과 내보내기</text>
+<line x1="1132" y1="529" x2="1006" y2="849" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="833.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="686" y="853.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M16</text>
+<text x="732" y="853.5" fill="#fff3e4" font-size="13">매장 AI 어시스턴트 이용</text>
+<line x1="1132" y1="529" x2="1006" y2="888" stroke="#e0b085" stroke-opacity="0.55" stroke-width="1"/>
+<rect x="666" y="872.5" width="340" height="31" rx="15.5" fill="#2b2015" stroke="#e0b085" stroke-width="1.8"/>
+<text x="686" y="892.5" fill="#e0b085" font-size="12" font-family="Consolas, monospace" font-weight="700">M17</text>
+<text x="732" y="892.5" fill="#fff3e4" font-size="13">POS 기록 연계 · 입력</text>
+<text x="150" y="964" fill="#e0b085" font-size="12.5">실선: 액터와 기능 관계 · 굵은 테두리: AI · POS · 노쇼 · 불편처리 확장 항목 · 배치도는 고객 예약에 반영, 익명 방문은 개인 재방문 분석과 분리</text>
+</svg>

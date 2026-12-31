@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" font-family="'Malgun Gothic', Arial, sans-serif">
+<title>AdaptOS 시스템 구성</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+<path d="M0 1 L9 5 L0 9 Z" fill="#86c5ff"/>
+</marker>
+</defs>
+<rect x="220" y="24" width="565" height="272" rx="12" fill="#081523" stroke="#4a82b8" stroke-dasharray="6 5"/>
+<text x="502" y="61" text-anchor="middle" fill="#86c5ff" font-size="20" font-weight="700">Google Cloud Run</text>
+<rect x="20" y="105" width="170" height="110" rx="5" fill="#17324c" stroke="#86c5ff" stroke-width="1.2"/>
+<text x="105" y="154.5" text-anchor="middle" fill="#fff9ea" font-size="16" font-weight="700">사용자</text>
+<text x="105" y="176.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">모바일 · PC</text>
+<path d="M190 160 H244" fill="none" stroke="#86c5ff" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="250" y="85" width="210" height="150" rx="5" fill="#101d2b" stroke="#4a82b8" stroke-width="1.2"/>
+<text x="355" y="143.5" text-anchor="middle" fill="#fff9ea" font-size="16" font-weight="700">프론트엔드</text>
+<text x="355" y="165.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">Next.js · TypeScript</text>
+<text x="355" y="187.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">4개 언어 화면</text>
+<path d="M460 160 H514" fill="none" stroke="#86c5ff" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="520" y="85" width="240" height="150" rx="5" fill="#17324c" stroke="#86c5ff" stroke-width="1.2"/>
+<text x="640" y="132.5" text-anchor="middle" fill="#fff9ea" font-size="16" font-weight="700">백엔드</text>
+<text x="640" y="154.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">로그인 · 권한 확인</text>
+<text x="640" y="176.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">운동 일정 생성 규칙</text>
+<text x="640" y="198.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">컨디션 계산 규칙</text>
+<path d="M760 160 H804" fill="none" stroke="#86c5ff" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="810" y="85" width="170" height="150" rx="5" fill="#101d2b" stroke="#4a82b8" stroke-width="1.2"/>
+<text x="895" y="132.5" text-anchor="middle" fill="#fff9ea" font-size="16" font-weight="700">데이터베이스</text>
+<text x="895" y="154.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">PostgreSQL</text>
+<text x="895" y="176.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">Neon</text>
+<text x="895" y="198.5" text-anchor="middle" fill="#b9d9f5" font-size="13.5">Prisma</text>
+</svg>

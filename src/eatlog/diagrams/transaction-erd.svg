@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="930" viewBox="0 0 1440 930" role="img" font-family="Malgun Gothic,Apple SD Gothic Neo,sans-serif"><title>예약 · 좌석 · 가상 POS의 거래 연결</title><defs><marker id="m0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#e0b085"/></marker><marker id="m1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9ed2fc"/></marker><marker id="m2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffa292"/></marker></defs>
+<rect x="0" y="0" width="1440" height="930" rx="0" fill="#050807" stroke="none" stroke-width="1.6"/>
+<text x="30" y="53" fill="#e0b085" font-size="27" font-weight="700">01   고객</text>
+<text x="468" y="53" fill="#e0b085" font-size="27" font-weight="700">02   매장 정책 · 좌석</text>
+<text x="945" y="53" fill="#e0b085" font-size="27" font-weight="700">03   가상 POS · 방문 · 결제</text>
+<rect x="30" y="90" width="368" height="167" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="50" y="128" fill="#fff3e4" font-size="25" font-weight="700">reservations</text>
+<path d="M30 144h368" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="50" y="175" fill="#e5d3bf" font-size="20" font-weight="400">id  ·  store_id</text>
+<text x="50" y="206" fill="#e5d3bf" font-size="20" font-weight="400">scheduled_start</text>
+<text x="50" y="237" fill="#e5d3bf" font-size="20" font-weight="400">reservation_setup_minutes</text>
+<rect x="30" y="320" width="368" height="136" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="50" y="358" fill="#fff3e4" font-size="25" font-weight="700">waitlist_entries</text>
+<path d="M30 374h368" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="50" y="405" fill="#e5d3bf" font-size="20" font-weight="400">id  ·  store_id</text>
+<text x="50" y="436" fill="#e5d3bf" font-size="20" font-weight="400">called_at</text>
+<rect x="468" y="90" width="399" height="167" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="488" y="128" fill="#fff3e4" font-size="25" font-weight="700">operating_policies</text>
+<path d="M468 144h399" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="488" y="175" fill="#e5d3bf" font-size="20" font-weight="400">reservation_setup_minutes</text>
+<text x="488" y="206" fill="#e5d3bf" font-size="20" font-weight="400">occupancy_minutes</text>
+<text x="488" y="237" fill="#e5d3bf" font-size="20" font-weight="400">no_show_grace_minutes</text>
+<rect x="468" y="320" width="399" height="167" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="488" y="358" fill="#fff3e4" font-size="25" font-weight="700">seat_allocations</text>
+<path d="M468 374h399" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="488" y="405" fill="#e5d3bf" font-size="20" font-weight="400">reservation_id  ·  visit_id</text>
+<text x="488" y="436" fill="#e5d3bf" font-size="20" font-weight="400">starts_at  ·  ends_at</text>
+<text x="488" y="467" fill="#e5d3bf" font-size="20" font-weight="400">is_blocking  ·  status</text>
+<rect x="945" y="90" width="465" height="167" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="965" y="128" fill="#fff3e4" font-size="25" font-weight="700">pos_arrivals</text>
+<path d="M945 144h465" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="965" y="175" fill="#e5d3bf" font-size="20" font-weight="400">reservation_id  ·  waitlist_entry_id</text>
+<text x="965" y="206" fill="#e5d3bf" font-size="20" font-weight="400">visit_id  ·  early_occupied_at</text>
+<text x="965" y="237" fill="#e5d3bf" font-size="20" font-weight="400">called_at  ·  call_expires_at</text>
+<rect x="945" y="320" width="465" height="167" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="965" y="358" fill="#fff3e4" font-size="25" font-weight="700">visits</text>
+<path d="M945 374h465" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="965" y="405" fill="#e5d3bf" font-size="20" font-weight="400">id  ·  store_id</text>
+<text x="965" y="436" fill="#e5d3bf" font-size="20" font-weight="400">reservation_id  ·  waitlist_entry_id</text>
+<text x="965" y="467" fill="#e5d3bf" font-size="20" font-weight="400">예약 · 대기 중 최대 하나 (워크인은 없음)</text>
+<rect x="945" y="554" width="235" height="105" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="965" y="592" fill="#fff3e4" font-size="25" font-weight="700">sales_orders</text>
+<path d="M945 608h235" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="965" y="639" fill="#e5d3bf" font-size="20" font-weight="400">id  ·  visit_id</text>
+<rect x="1230" y="554" width="180" height="105" rx="14" fill="#2b2015" stroke="#976838" stroke-width="1.6"/>
+<text x="1250" y="592" fill="#fff3e4" font-size="25" font-weight="700">payments</text>
+<path d="M1230 608h180" fill="none" stroke="#795334" stroke-width="2.4" stroke-linejoin="round" />
+<text x="1250" y="639" fill="#e5d3bf" font-size="20" font-weight="400">order_id</text>
+<path d="M468 177H403" fill="none" stroke="#9ed2fc" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m1)"/>
+<path d="M398 215H432V381H463" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<path d="M398 126H427V75H907V133H940" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<path d="M398 426H414V288H895V214H940" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<path d="M1177 257V315" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<text x="1194" y="296" fill="#e0b085" font-size="19" font-weight="700">입장 확인</text>
+<path d="M945 405H872" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<path d="M1063 487V549" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<path d="M1180 607H1225" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<text x="30" y="526" fill="#9ed2fc" font-size="23" font-weight="700">예약 좌석 확보 시작</text>
+<text x="30" y="567" fill="#fff3e4" font-size="23" font-weight="600">starts_at  =  scheduled_start  −  예약 시 저장한 준비 시간</text>
+<text x="30" y="608" fill="#e5d3bf" font-size="22" font-weight="400">매장 설정   15 · 30 · 45 · 60분</text>
+<path d="M30 645H80" fill="none" stroke="#e0b085" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m0)"/>
+<text x="95" y="652" fill="#e5d3bf" font-size="19" font-weight="400">거래 연결</text>
+<path d="M234 645H284" fill="none" stroke="#9ed2fc" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m1)"/>
+<text x="300" y="652" fill="#e5d3bf" font-size="19" font-weight="400">예약 생성 시 정책값 복사</text>
+<rect x="30" y="702" width="1380" height="198" rx="18" fill="#15130f" stroke="#634524" stroke-width="1.6"/>
+<text x="56" y="747" fill="#e0b085" font-size="25" font-weight="700">워크인 착석 제한</text>
+<text x="56" y="789" fill="#e5d3bf" font-size="21" font-weight="400">예상 이용 종료가 좌석 확보 시각과</text>
+<text x="56" y="824" fill="#e5d3bf" font-size="21" font-weight="400">같거나 늦으면 착석 차단</text>
+<text x="490" y="747" fill="#e0b085" font-size="25" font-weight="700">예약 고객 조기 도착</text>
+<text x="490" y="789" fill="#e5d3bf" font-size="21" font-weight="400">빈 좌석이면 즉시 입장 · 방문 연결</text>
+<text x="490" y="824" fill="#e5d3bf" font-size="21" font-weight="400">점유 중이면 도착 시각만 남기고</text>
+<text x="490" y="859" fill="#e5d3bf" font-size="21" font-weight="400">호출 · 방문 생성 없이 확보 시각까지 대기</text>
+<text x="987" y="747" fill="#e0b085" font-size="25" font-weight="700">매장 단위 잠금</text>
+<text x="987" y="789" fill="#e5d3bf" font-size="21" font-weight="400">transaction(store_id)</text>
+<text x="987" y="824" fill="#e5d3bf" font-size="21" font-weight="400">입장 확인 시 방문을 생성하고</text>
+<text x="987" y="859" fill="#e5d3bf" font-size="21" font-weight="400">주문과 결제를 방문에 연결</text>
+<path d="M456 731V873M952 731V873" fill="none" stroke="#60472e" stroke-width="2.4" stroke-linejoin="round" /></svg>

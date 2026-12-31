@@ -1,0 +1,13 @@
+erDiagram
+ direction LR
+ accounts |o--o{ store_customers : "앱 계정 연결 (선택)"
+ store_customers |o--o{ reservations : "예약"
+ store_customers |o--o{ waitlist_entries : "웨이팅"
+ reservations |o--o| visits : "입장 확인"
+ waitlist_entries |o--o| visits : "입장 확인"
+ visits ||--o{ visit_customers : "방문 손님"
+ store_customers ||--o{ visit_customers : "방문 이력"
+ reservations |o--o{ seat_allocations : "좌석"
+ visits |o--o{ seat_allocations : "좌석"
+ visits |o--o{ sales_orders : "주문"
+ sales_orders ||--o{ payments : "결제"

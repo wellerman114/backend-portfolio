@@ -1,0 +1,65 @@
+:root {
+  scrollbar-gutter: stable;
+  --bar: 60px;
+  --content-width: min(93.5%, clamp(980px, 75%, 1280px));
+  --paper: #fff9ee;
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--bar) + 20px);
+}
+body:has(dialog[open]) { overflow: hidden }
+#content:focus { outline: none }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #000504e8;
+  backdrop-filter: blur(18px);
+  view-transition-name: header;
+}
+.bar-inner, .bar nav { display: flex; align-items: center; justify-content: space-between }
+.bar-inner { width: var(--content-width); margin: auto; height: var(--bar); border-bottom: var(--line) }
+.logo { width: clamp(132px, 10vw, 164px) }
+.bar nav { gap: 2.7vw; font: 500 clamp(15px, 1.1vw, 17px) Arial, sans-serif }
+.bar a, .bar button { position: relative; display: block }
+.bar nav a, .bar button { padding: 12px 0 }
+.bar :is(a,button):hover, .bar [aria-current], .bar button[aria-expanded=true] { color: var(--mint) }
+.indicator { position: absolute; bottom: 3px; left: 0; right: 0; height: 2px; background: var(--mint) }
+.contact { padding: 0; border-radius: 16px; width: min(400px,90%); background: #071412; border: var(--line) }
+.contact::backdrop { background: #000a; backdrop-filter: blur(6px) }
+.contact div { padding: 30px }
+.contact button { float: right; font-size: 30px }
+.contact h2 { font-size: 36px; color: var(--mint) }
+.contact dl { margin: 18px 0 0; font: 15px/1.6 system-ui }
+.contact dl > div { display: grid; grid-template-columns: 64px 1fr; padding: 9px 0; border-top: 1px solid #ffffff1f }
+.contact dt { color: #9fb3aa }
+.contact dd { margin: 0; overflow-wrap: anywhere }
+.contact a:hover { color: var(--mint) }
+.study .contents { background-color: #000404 }
+.study { background: transparent }
+@media (max-width: 900px) {
+  :root { scroll-padding-top: calc(var(--bar) + 68px) }
+}
+@media (max-width: 760px) {
+  :root { --bar: 100px }
+  .bar-inner { width: 91%; flex-direction: column; padding-top: 9px }
+  .bar nav { width: 100%; gap: 0; font-size: clamp(12px,3.48vw,16px) }
+  .study h2 { font-size: clamp(26px,8vw,38px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #projects video { view-transition-name: lumi }
+  ::view-transition-group(lumi) { animation-duration: .48s; animation-timing-function: ease-in-out }
+  ::view-transition-group(header) { z-index: 5 }
+  ::view-transition-old(root) { animation: leave .42s both }
+  ::view-transition-new(root) { animation: enter .46s both }
+  :root { --slide: 12vw }
+  :root[data-direction=back] { --slide: -12vw }
+  @keyframes leave { to { transform: translateX(calc(-1 * var(--slide))); opacity: 0 } }
+  @keyframes enter { from { transform: translateX(var(--slide)); opacity: 0 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
+.lines { list-style: none; margin: 0; padding: 0 }
+.lines li { position: relative; padding-left: 16px }
+.lines li::before { content: ''; position: absolute; left: 2px; top: .75em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, var(--mint)) }
+.lines li + li { margin-top: .3em }

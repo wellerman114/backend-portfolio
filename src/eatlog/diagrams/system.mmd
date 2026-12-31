@@ -1,0 +1,9 @@
+flowchart LR
+ C[고객 앱<br/>예약 · 웨이팅] --> API[FastAPI<br/>소속 · 권한 확인]
+ S[매장 CRM<br/>좌석 · 가상 POS] --> API
+ API <--> DB[(PostgreSQL)]
+ API --> G[매장 AI<br/>pydantic-graph]
+ G --> J[Jev]
+ G --> O[OpenAI]
+ G -.-> D[DeepSeek]
+ G -.-> M[Manus]
