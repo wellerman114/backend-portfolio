@@ -45,7 +45,6 @@ function Header({ path }: { path: string }) {
         <h2 id="contact-heading">Contact</h2>
         <dl>
           <div><dt>Email</dt><dd><a href="mailto:kimdonggyu114@gmail.com">kimdonggyu114@gmail.com</a></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:+821087983983">010-8798-3983</a></dd></div>
           <div><dt>GitHub</dt><dd><a href="https://github.com/wellerman114" target="_blank" rel="noreferrer">github.com/wellerman114</a></dd></div>
         </dl>
       </div>
