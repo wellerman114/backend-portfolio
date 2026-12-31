@@ -1,20 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import symbol0 from './assets/python.svg'
-import symbol1 from './assets/fastapi-icon.svg'
-import symbol2 from './assets/flask.svg'
-import symbol3 from './assets/prisma.svg'
-import symbol4 from './assets/postgresql.svg'
-import symbol5 from './assets/mysql.svg'
-import symbol6 from './assets/neon-icon.svg'
-import symbol7 from './assets/supabase-icon.svg'
-import symbol8 from './assets/react.svg'
-import symbol9 from './assets/nextjs.svg'
-import symbol10 from './assets/typescript.svg'
-import symbol11 from './assets/javascript.svg'
-import symbol12 from './assets/infra/docker-icon.svg'
-import symbol13 from './assets/infra/google-cloud-run.svg'
-import symbol14 from './assets/infra/vercel-icon.svg'
-import symbol15 from './assets/infra/railway.svg'
+import neon from './assets/neon-icon.svg'
 import pytorch from './assets/pytorch.svg'
 import scikit from './assets/scikit.svg'
 import langgraph from './assets/langgraph.svg'
@@ -53,7 +38,7 @@ import typesafe from './assets/typesafe.png'
 import deepseek from './assets/deepseek.svg'
 import openai from './assets/openai.svg'
 import manus from './assets/manus.svg'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { catalog } from './catalog'
 import './style.css'
 
@@ -75,7 +60,7 @@ const technologies = {
   Python: python,
   FastAPI: fastapi,
   PostgreSQL: postgres,
-  Neon: symbol6,
+  Neon: neon,
   'Aiven MySQL': mysql,
   Supabase: supabase,
   Streamlit: streamlit,
@@ -131,63 +116,58 @@ export const projects = catalog.map((project) => ({
 
 export type Project = (typeof projects)[number]
 
-import portrait from './assets/portrait.webp'
+import About from './About'
+import Engineering from './Engineering'
 import { Process } from './Sketch'
-const marks: Record<string, string> = {
-  eatlog: eatlogLogo,
-  tandemleaf: tandemleafLogo,
-  adaptos: adaptosMark,
-  trippalette: tripMark,
-  gem: gemMark,
+import Trail from './Trail'
+import { glide, useChapterWheel } from './onePage'
+
+const cards: Record<string, { mark: string; about: string; role: string }> = {
+  eatlog: { mark: eatlogLogo, about: '식당 예약과 웨이팅, 주문, 결제를 잇는 매장 CRM', role: '4인 팀 · 팀장' },
+  tandemleaf: {
+    mark: tandemleafLogo,
+    about: 'AI 에이전트 루미가 함께 일하는 연구·협업 공간',
+    role: '개인 프로젝트',
+  },
+  adaptos: {
+    mark: adaptosMark,
+    about: '설문과 컨디션에 맞춰 운동 일정을 제안하는 서비스',
+    role: '개인 프로젝트',
+  },
+  trippalette: {
+    mark: tripMark,
+    about: '여행지 추천부터 숙소 예약, 굿즈 주문까지 잇는 서비스',
+    role: '3인 팀 · 팀장',
+  },
+  gem: { mark: gemMark, about: '화장품 수출을 분석하고 예측하는 대시보드', role: '4인 팀 · 팀장' },
 }
-const stack = [
-  {
-    category: 'Backend',
-    tools: [
-      ['Python', symbol0],
-      ['FastAPI', symbol1],
-      ['Flask', symbol2],
-      ['Prisma', symbol3],
-    ],
-  },
-  {
-    category: 'Database',
-    tools: [
-      ['PostgreSQL', symbol4],
-      ['MySQL', symbol5],
-      ['Neon', symbol6],
-      ['Supabase', symbol7],
-    ],
-  },
-  {
-    category: 'Infrastructure',
-    tools: [
-      ['Docker', symbol12],
-      ['Cloud Run', symbol13],
-      ['Vercel', symbol14],
-      ['Railway', symbol15],
-    ],
-  },
-  {
-    category: 'Frontend',
-    tools: [
-      ['React', symbol8],
-      ['Next.js', symbol9],
-      ['TypeScript', symbol10],
-      ['JavaScript', symbol11],
-    ],
-  },
+
+const arrows = [
+  'M100 298Q92 208 170 160',
+  'M290 120Q318 84 366 78',
+  'M494 66Q640 8 784 98',
+  'M910 120Q1030 142 1046 276',
 ]
+
+// Where each visit left the project cards, so that Back shows the card that was opened.
+const cardsLeft = new Map<string, number>()
+
 export default function Home() {
-  const [active, setActive] = useState<Project>()
+  useChapterWheel()
+  const { key } = useLocation()
   const track = useRef<HTMLDivElement>(null)
   const [place, setPlace] = useState<'start' | 'middle' | 'end'>('start')
   const locate = () => {
     const el = track.current
     if (!el) return
     const { scrollLeft, scrollWidth, clientWidth } = el
+    cardsLeft.set(key, scrollLeft)
     setPlace(scrollLeft < 4 ? 'start' : scrollLeft > scrollWidth - clientWidth - 4 ? 'end' : 'middle')
   }
+  useLayoutEffect(() => {
+    if (track.current) track.current.scrollLeft = cardsLeft.get(key) ?? 0
+  }, [])
+  useLayoutEffect(locate, [key])
   const turn = (step: -1 | 1) => {
     const list = track.current
     if (!list) return
@@ -206,103 +186,100 @@ export default function Home() {
     if (place === 'start' && document.activeElement === prev) next?.focus()
     if (place === 'end' && document.activeElement === next) prev?.focus()
   }, [place])
-  const clear = (project: Project) => setActive((now) => (now === project ? undefined : now))
-  const used =
-    active &&
-    new Set<string>([
-      ...active.stack.map((name) => name.replace(/^(?:NVIDIA|Google) /, '')),
-      ...active.infrastructure.filter(({ status }) => !status).map(({ name }) => name.replace(/^Google /, '')),
-    ])
-
   return (
-    <main className={active ? 'notebook inspecting' : 'notebook'}>
-      <div className="paper hero a">
-        <img className="face" src={portrait} alt="" />
-        <Process className="flow" />
-        <svg
-          aria-hidden="true"
-          className="arrows"
-          viewBox="0 0 1160 376"
-          fill="none"
-          stroke="#191e27"
-          strokeWidth="3"
-          strokeLinecap="round"
-        >
-          <path
-            d="M117 196Q90 154 194 115M316 71Q339 48 365 55M470 50Q610 -27 814 80M949 106Q1085 113 1047 191"
-            strokeDasharray="7 10"
-          />
-          <path d="M178 111l17 4-8 15M354 42l11 13-17 4M804 65l10 15-19 1M1039 173l7 19 14-15" />
-        </svg>
-        <h1 className="titleA">
-          Backend <i>Developer</i>
-        </h1>
-        <Link to="/engineering" className="hero-link" viewTransition>
-          <span className="cta">
-            Engineering <span aria-hidden="true">↗</span>
-          </span>
-        </Link>
-      </div>
-      <section aria-label="기술 스택" className="tech">
-        {stack.map(({ category, tools }) => (
-          <div key={category}>
-            <h2>{category}</h2>
-            <div>
-              {tools.map(([name, src]) => (
-                <span key={name} className={used ? (used.has(name) ? 'lit' : 'muted') : ''}>
-                  <img data-tool={name} alt="" src={src} />
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </section>
-      <h2 className="heading">Projects</h2>
-      <div className="carousel">
-        <div className="cards" id="projects" ref={track} onScroll={locate}>
-          {projects.map((project) => (
-            <Link
-              to={project.href}
-              key={project.slug}
-              viewTransition
-              className={active === project ? 'selected' : ''}
-              onPointerMove={(e) => {
-                if (e.pointerType === 'mouse') setActive(project)
-              }}
-              onPointerLeave={() => clear(project)}
-              onFocus={(e) => {
-                if (e.target.matches(':focus-visible')) setActive(project)
-              }}
-              onBlur={() => clear(project)}
+    <main>
+      <div className="notebook home">
+        <section className="opening" aria-label="소개">
+          <div className="paper hero a">
+            <Process className="flow" />
+            <svg
+              aria-hidden="true"
+              className="arrows"
+              viewBox="0 0 1160 600"
+              fill="none"
+              stroke="#191e27"
+              strokeWidth="3"
+              strokeLinecap="round"
             >
-              <div className="pic">
-                <img src={project.image} alt="" />
-                {project.slug === 'eatlog' && <img className="mobi" src={eatlogHome} alt="" />}
-              </div>
-              <div className="nm">
-                <img src={marks[project.slug]} alt="" data-mark={project.slug} />
-                {project.name}
-                <small aria-hidden="true">↗</small>
-              </div>
-            </Link>
+              <marker
+                id="tip"
+                viewBox="0 0 12 16"
+                refX="10"
+                refY="8"
+                markerWidth="16"
+                markerHeight="16"
+                markerUnits="userSpaceOnUse"
+                orient="auto"
+              >
+                <path d="M2 2l8 6-8 6" strokeWidth="2.6" />
+              </marker>
+              {arrows.map((d) => (
+                <path key={d} d={d} strokeDasharray="7 10" markerEnd="url(#tip)" />
+              ))}
+            </svg>
+            <p className="hero-tagline">
+              AI와 함께 <strong>설계하고 검증하는</strong>
+              <br />
+              개발자, 김동규입니다.
+            </p>
+            <h1 className="titleA">
+              Backend <i>Developer</i>
+            </h1>
+          </div>
+          <Link to="/#about" className="next" onClick={glide}>
+            아래로 더 보기
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8.5l7 7 7-7" />
+            </svg>
+          </Link>
+        </section>
+      </div>
+      <Trail to="about" />
+      <About />
+      <Trail to="projects" />
+      <section id="projects" className="notebook work" aria-labelledby="projects-title">
+        <small>SELECTED WORK</small>
+        <h2 id="projects-title">Projects</h2>
+        <div className="carousel">
+          <div className="cards" id="project-cards" ref={track} onScroll={locate}>
+            {projects.map((project) => (
+              <Link
+                to={project.href}
+                state={{ listing: '/' }}
+                key={project.slug}
+                viewTransition
+              >
+                <div className="pic">
+                  <img src={project.image} alt="" />
+                  {project.slug === 'eatlog' && <img className="mobi" src={eatlogHome} alt="" />}
+                </div>
+                <div className="nm">
+                  <img src={cards[project.slug].mark} alt="" data-mark={project.slug} />
+                  {project.name}
+                </div>
+                <p>{cards[project.slug].about}</p>
+                <small className="part">{cards[project.slug].role}</small>
+              </Link>
+            ))}
+          </div>
+          {([-1, 1] as const).map((step) => (
+            <button
+              key={step}
+              type="button"
+              aria-label={step < 0 ? '이전 프로젝트' : '다음 프로젝트'}
+              aria-controls="project-cards"
+              className={place === (step < 0 ? 'start' : 'end') ? 'gone' : undefined}
+              onClick={() => turn(step)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={step < 0 ? 'M15.5 5l-7 7 7 7' : 'M8.5 5l7 7-7 7'} />
+              </svg>
+            </button>
           ))}
         </div>
-        {([-1, 1] as const).map((step) => (
-          <button
-            key={step}
-            type="button"
-            aria-label={step < 0 ? '이전 프로젝트' : '다음 프로젝트'}
-            aria-controls="projects"
-            className={place === (step < 0 ? 'start' : 'end') ? 'gone' : undefined}
-            onClick={() => turn(step)}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={step < 0 ? 'M15.5 5l-7 7 7 7' : 'M8.5 5l7 7-7 7'} />
-            </svg>
-          </button>
-        ))}
-      </div>
+      </section>
+      <Trail to="engineering" />
+      <Engineering />
     </main>
   )
 }

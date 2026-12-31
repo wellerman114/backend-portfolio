@@ -201,16 +201,6 @@ export default function ProjectList({ category }: { category?: Category }) {
               <ProjectStack project={project} />
             </div>
             <ProjectCover slug={slug} image={image} />
-            <svg
-              className="go"
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.55"
-            >
-              <path d="M4 20 20 4M5 4h15v15" />
-            </svg>
           </Link>
         ))}
     </main>
@@ -225,7 +215,7 @@ export function ProjectIntro({ project }: { project: Project }) {
     <>
       <Link
         className="project-back"
-        to={state?.listing ?? '/projects'}
+        to={state?.listing ?? '/#projects'}
         onClick={(event) => {
           clickPulse(event)
           if (

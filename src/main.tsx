@@ -10,31 +10,30 @@ import { gem } from './gem/sections'
 import { tandemleaf } from './tandemleaf/sections'
 import { trippalette } from './trippalette/sections'
 import { categories } from './catalog'
-import ProjectList, { ProjectIntro } from './ProjectTabs'
-import ProjectTransition from './ProjectTransition'
-import Engineering from './Engineering'
+import { ProjectIntro } from './ProjectTabs'
+import { glide, useCurrentSection } from './onePage'
 import './layout.css'
 import './notebook.css'
 
 function Header({ path }: { path: string }) {
   const contact = useRef<HTMLDialogElement>(null)
-  const inProject = path.startsWith('/projects')
+  const home = path === '/'
+  const section = useCurrentSection(home)
+  const current = home ? section : 'projects'
   const line = <motion.span className="indicator" layoutId="underline" transition={{ duration: .32 }} />
   return <>
     <header className="bar">
       <div className="bar-inner">
-        <Link className="logo" to="/" viewTransition aria-label="Portfolio 홈">
+        <Link className="logo" to="/" viewTransition={!home} onClick={home ? glide : undefined} aria-label="Portfolio 홈">
           <i>{"{ }"}</i> Portfolio
         </Link>
         <nav aria-label="주 메뉴">
-          <Link to="/" viewTransition aria-current={path === '/' ? 'page' : undefined}>Home{path === '/' && line}</Link>
-          <Link to="/engineering" viewTransition aria-current={path === '/engineering' ? 'page' : undefined}>
-            Engineering{path === '/engineering' && line}
-          </Link>
-          <Link to="/projects" viewTransition={!inProject} aria-current={inProject ? 'page' : undefined}>
-            Projects{inProject && line}
-          </Link>
-          <button aria-haspopup="dialog" onClick={() => contact.current?.showModal()}>Contact ↗</button>
+          {([['home', '/', 'Home'], ['about', '/#about', 'About Me'], ['projects', '/#projects', 'Projects'], ['engineering', '/#engineering', 'Engineering']] as const).map(([name, to, label]) =>
+            <Link key={name} to={to} viewTransition={!home} onClick={home ? glide : undefined}
+              aria-current={current === name ? (home ? 'location' : 'page') : undefined}>
+              {label}{current === name && line}
+            </Link>)}
+          <button aria-haspopup="dialog" onClick={() => contact.current?.showModal()}>Contact<span aria-hidden="true">&nbsp;↗</span></button>
         </nav>
       </div>
     </header>
@@ -52,13 +51,6 @@ function Header({ path }: { path: string }) {
   </>
 }
 
-function ProjectBrowser() {
-  const location = useLocation()
-  const path = location.pathname.replace(/\/$/, '')
-  const project = projects.find(p => p.href === path)
-  return <ProjectTransition slug={project?.slug}><Outlet /></ProjectTransition>
-}
-
 const studies = { tandemleaf, eatlog, gem, adaptos, trippalette }
 
 function ProjectPage({ project }: { project: Project }) {
@@ -74,7 +66,7 @@ function Layout() {
   const path = pathname.replace(/\/$/, '') || '/'
   const ordered = categories.flatMap(category => projects.filter(p => p.category === category))
   const index = ordered.findIndex(p => p.href === path)
-  const order = path === '/' ? 0 : path === '/engineering' ? 1 : index + 3
+  const order = index + 1
   const previous = useRef(order)
   const content = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -84,15 +76,16 @@ function Layout() {
     }
   }, [])
   useLayoutEffect(() => {
-    const page = ordered[index]?.name ?? (order === 1 ? 'Engineering' : order === 2 ? 'Projects' : '')
+    const page = ordered[index]?.name
     document.title = page ? page + ' · 김동규 포트폴리오' : '김동규 · 백엔드 개발자 포트폴리오'
     document.documentElement.dataset.direction = order < previous.current ? 'back' : 'forward'
-    if (order !== previous.current && !document.activeElement?.closest(".project-card")) content.current?.focus({ preventScroll: true })
+    if (order !== previous.current) content.current?.focus({ preventScroll: true })
     previous.current = order
   }, [order, index])
   return <MotionConfig reducedMotion="user">
     <Header path={path} />
-    <ScrollRestoration />
+    {/* Every typed address shares the key "default". Tell them apart so a fragment is not overruled by an earlier visit. */}
+    <ScrollRestoration getKey={({ key, pathname, hash }) => key === 'default' ? pathname + hash : key} />
     <div id="content" ref={content} tabIndex={-1}><Outlet /></div>
   </MotionConfig>
 }
@@ -105,20 +98,17 @@ function LegacyProject({ href }: { href: string }) {
 const router = createBrowserRouter([{
   path: '/', element: <Layout />, children: [
     { index: true, element: <Home /> },
-    { path: 'engineering', element: <Engineering /> },
-    { path: 'projects', element: <ProjectBrowser />, children: [
-      { index: true, element: <ProjectList /> },
-      ...categories.map(category => ({ path: category, element: <ProjectList category={category} /> })),
-      ...projects.map(project => ({
-        path: project.category + '/' + project.slug,
-        element: <ProjectPage key={project.slug} project={project} />,
-      })),
-    ] },
+    // Links shared before the pages were joined still open the matching section.
+    { path: 'engineering', element: <Navigate to="/#engineering" replace /> },
+    ...projects.map(project => ({
+      path: project.href.slice(1),
+      element: <ProjectPage key={project.slug} project={project} />,
+    })),
     ...projects.map(project => ({
       path: 'projects/' + project.slug,
       element: <LegacyProject href={project.href} />,
     })),
-    { path: 'projects/*', element: <Navigate to="/projects" replace /> },
+    { path: 'projects/*', element: <Navigate to="/#projects" replace /> },
     { path: '*', element: <Navigate to="/" replace /> },
   ],
 }])

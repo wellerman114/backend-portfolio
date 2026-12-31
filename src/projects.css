@@ -21,7 +21,7 @@
     border: 1px solid #263830;
     border-radius: 18px;
     margin-top: 14px;
-    padding: 24px 78px 24px 32px;
+    padding: 24px 32px;
     background: #050a09;
     transition: border-color .37s, box-shadow .37s;
   }
@@ -160,7 +160,7 @@
 }
 @media(max-width: 980px) {
   .project-index {
-    .project-card { padding: 20px 48px 20px 20px }
+    .project-card { padding: 20px }
     .identity { column-gap: 12px }
     .names { gap: 12px }
     .go { right: 14px; width: 18px }
